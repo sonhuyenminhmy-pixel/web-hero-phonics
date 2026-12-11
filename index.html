@@ -426,10 +426,10 @@ let D=null,dLang='en-US',fcCheck=null;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const makeD=()=>{const h={p:[],f:[],s:[]};let rec=null,act=false;const emit=(a,e)=>h[a].forEach(f=>f(e));
  return {start(opt){return new Promise((res,rej)=>{if(act)return res();
-  rec=new SR();rec.lang=(opt&&opt.language)||'en-US';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=3;
+  rec=new SR();rec.lang=(opt&&opt.language)||'en-US';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
   let started=false,why='stopped';
   rec.onstart=()=>{act=true;started=true;emit('s',{state:'listening'});res()};
-  rec.onresult=e=>{let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal){let t=r[0].transcript;for(let k=1;k<r.length;k++)t+=' '+r[k].transcript;emit('f',{text:' '+t})}else tmp+=r[0].transcript}if(tmp)emit('p',{text:tmp})};
+  rec.onresult=e=>{let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal){emit('f',{text:' '+r[0].transcript})}else tmp+=r[0].transcript}if(tmp)emit('p',{text:tmp})};
   rec.onerror=e=>{why=(e.error=='not-allowed'||e.error=='service-not-allowed')?'not_granted':(e.error=='no-speech'||e.error=='aborted')?'stopped':'upstream_error'};
   rec.onend=()=>{act=false;emit('s',{state:'idle',reason:why});if(!started)rej({code:why})};
   emit('s',{state:'starting'});try{rec.start()}catch(err){emit('s',{state:'idle',reason:'upstream_error'});rej({code:'upstream_error'})}})},
@@ -444,7 +444,11 @@ Promise.resolve(SR?makeD():null).then(d=>{
 }).catch(()=>{});
 const norm=t=>t.toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
 const lev=(a,b)=>{const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const q=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]==b[j-1]?0:1));p=q}}return d[b.length]};
-const said=(text,w)=>{const t=norm(text),x=norm(w).replace(/ /g,'');if(!t)return false;if(t.replace(/ /g,'').includes(x))return true;const tol=x.length<=4?1:2;return t.split(' ').some(k=>lev(k,x)<=tol)};
+const ALT={ant:['aunt','and'],'yo-yo':['yoyo'],ox:['oxen']};
+const said=(text,w)=>{const t=' '+norm(text)+' ',x=norm(w),xs=x.replace(/ /g,'');if(!t.trim())return false;
+ if(t.includes(' '+x+' ')||t.includes(' '+xs+' ')||t.includes(' '+xs+'s '))return true;
+ if((ALT[w]||[]).some(a=>t.includes(' '+a+' ')))return true;
+ return xs.length>=6&&t.trim().split(' ').some(k=>lev(k,xs)<=1)};
 const micSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="8" y="2.5" width="8" height="12" rx="4" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>';
 function sayIt(){
  const t=G.t,cards=shuffle([...L[t][2]]);let r=0,tries=0,heard='',decided=false,timer=0;
@@ -469,7 +473,7 @@ function sayIt(){
     else if(c!='stopped')$('heard').textContent='Bấm mic thử lại nhé'})};
   fcCheck=(text,fin,reason)=>{if(decided)return;
    if(text!=null){if(fin)heard+=' '+text;const show=(fin?heard:heard+' '+text).trim();$('heard').textContent=show?'“'+show+'”':'...';
-    if(said(show,w[1])){win();if(D.active())D.stop().catch(()=>{})}return}
+    if(fin&&said(heard,w[1])){win();if(D.active())D.stop().catch(()=>{})}return}
    clearTimeout(timer);if(reason&&reason!='stopped'&&reason!='viewer_stopped'){if(!heard)$('heard').textContent='';return}
    if(said(heard,w[1]))return win();
    tries++;decided=true;
