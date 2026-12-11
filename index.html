@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <title>Web Hero Phonics</title>
-<meta name="claude:search" content="A colourful alphabet phonics app for toddlers with a red and blue spider-hero theme. Each letter has a learning card with its sound and three picture words, plus five listen-and-look games: find the picture, pop the letter bubbles, web the pictures that start with the sound, a fish tank game where the child drags pictures that start with the sound into an aquarium, a memory flip game, painting the letter with a finger, and a sing-along song and a short dialogue between the spider mascot and a boy hero for each mission, and talking flashcards where the child flips a card and says the word aloud to be checked. It looks like a comic book city at night with webs and a friendly masked spider mascot.">
+<meta name="claude:search" content="A colourful alphabet phonics app for toddlers with a red and blue spider-hero theme. Lessons follow the book's eight units, with links to lesson videos, unit stories and review songs. Each letter has a learning card with its sound and three picture words, plus five listen-and-look games: find the picture, pop the letter bubbles, web the pictures that start with the sound, a fish tank game where the child drags pictures that start with the sound into an aquarium, a memory flip game, painting the letter with a finger, and a sing-along song and a short dialogue between the spider mascot and a boy hero for each mission, and talking flashcards where the child flips a card and says the word aloud to be checked. It looks like a comic book city at night with webs and a friendly masked spider mascot.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@600;700&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
 <style>
@@ -116,7 +116,7 @@ body{background:var(--blue2);color:var(--white);font:900 17px/1.3 Nunito,system-
 @keyframes flip{50%{transform:scaleX(0)}}
 .mem.done{background:#fff3b8}
 
-.extra{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.extra{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
 .xbtn{position:relative;display:flex;align-items:center;gap:12px;border:4px solid var(--ink);border-radius:22px;box-shadow:0 7px 0 var(--ink);background:var(--white);color:var(--ink);padding:10px 14px;cursor:pointer;font:400 22px/1.05 Bangers,sans-serif;letter-spacing:.04em;text-align:left}
 .xbtn:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}
 .xbtn:focus-visible{outline:4px solid var(--white);outline-offset:3px}
@@ -145,6 +145,22 @@ body{background:var(--blue2);color:var(--white);font:900 17px/1.3 Nunito,system-
 .tl.ask .sb{animation:pulse 1s infinite}
 .ttop{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:4px}
 #stage.scroll{align-items:start;overflow:auto}
+
+.vrow{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.vbtn{display:flex;align-items:center;gap:10px;border:4px solid var(--ink);border-radius:18px;box-shadow:0 6px 0 var(--ink);background:var(--red);color:#fff;padding:8px 16px;font:400 22px/1.05 Bangers,sans-serif;letter-spacing:.04em;cursor:pointer;text-align:left}
+.vbtn small{display:block;font:700 13px/1.2 Nunito,sans-serif;letter-spacing:0;opacity:.9}
+.vbtn .gi{font-size:30px}
+.vbtn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.xbtn.v{background:#ffe9ea}
+#vmod{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(10,29,87,.94);padding:max(14px,env(safe-area-inset-top)) 14px 14px}
+#vmod.on{display:grid}
+#vmod .box{width:min(960px,100%);display:grid;gap:12px}
+#vmod .hd{display:flex;align-items:center;gap:10px;color:#fff;font:900 18px/1.2 Nunito,sans-serif}
+#vmod .hd span{flex:1}
+#vmod .fr{position:relative;width:100%;aspect-ratio:16/9;max-height:78vh;background:#000;border:5px solid var(--ink);border-radius:18px;overflow:hidden}
+#vmod iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#vmod .ext{display:grid;place-items:center;gap:14px;background:var(--white);color:var(--ink);border:5px solid var(--ink);border-radius:22px;padding:24px;text-align:center;font:700 15px/1.5 Nunito,sans-serif}
+#vmod .ext a{text-decoration:none}
 #paint{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
 #shot{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
 #shot line{stroke:#fff;stroke-width:5;stroke-linecap:round}
@@ -199,9 +215,10 @@ body{background:var(--blue2);color:var(--white);font:900 17px/1.3 Nunito,system-
 
 <section class="view on" id="vHome"><div class="wrap">
  <div class="hello"><svg viewBox="0 0 120 120"><use href="#mascot"/></svg>
-  <div class="bubble">Hi, hero! Pick a mission!<small>Chạm vào một nhiệm vụ để học chữ cái. Bật âm lượng nhé!</small></div></div>
+  <div class="bubble">Hi, hero! Pick a unit!<small>Chọn một Unit giống trong sách. Bật âm lượng nhé!</small></div></div>
+ <div class="vrow"><button class="vbtn" data-vid="iQsENh0lM3k" data-vt="ABC Song"><span class="gi">📺</span><span>ABC Song<small>Bài hát mở đầu sách</small></span></button><button class="vbtn" style="background:var(--sky)" data-vid="h_3qQ8H0xRc" data-vt="How to write letters"><span class="gi">✏️</span><span>Write letters<small>Video tập viết chữ</small></span></button></div>
  <div class="missions" id="mis"></div>
- <p class="tip">Gợi ý cho bố mẹ: mỗi chữ cái có thẻ học (chạm chữ to để nghe chữ và 3 từ, chạm tranh để nghe từ) và 6 trò chơi riêng: 👂 nghe và chọn tranh, 🫧 bóng bay chữ cái, 🕸️ bắt tranh có âm đầu, 🐠 kéo tranh có âm đầu thả vào bể cá, 🃏 lật thẻ tìm cặp, 🖌️ tô chữ bằng ngón tay, 🗣️ flashcard: lật thẻ, con nói từ, app nghe và chấm (app tự chấm). Trò nào cũng có giọng đọc hướng dẫn, con chỉ cần nghe và nhìn. Mỗi bài còn có 🎵 bài hát và 💬 hội thoại (con đóng vai chính mình: Minh, nói vào micro). Mỗi trò hoàn thành được 1 sao, lưu trên máy này.</p>
+ <p class="tip">Gợi ý cho bố mẹ: app chia 8 Unit giống sách Oxford Phonics World Level 1. Mỗi chữ cái có thẻ học, 📺 video bài học, 📖 truyện và 🎶 bài hát ôn của Unit (video lấy từ YouTube), 🎵 hát cùng Webby, 💬 hội thoại (con đóng vai Minh, nói vào micro) và 7 trò chơi: 👂 nghe chọn tranh, 🫧 bóng chữ cái, 🕸️ bắt tranh, 🐠 bể cá, 🃏 lật thẻ, 🖌️ tô chữ, 🗣️ flashcard nói (app tự chấm). Mỗi phần hoàn thành được 1 sao, lưu trên máy này.</p>
 </div></section>
 
 <section class="view" id="vLetter"><div class="wrap">
@@ -257,34 +274,39 @@ body{background:var(--blue2);color:var(--white);font:900 17px/1.3 Nunito,system-
 <script>
 {
 const L=[
- ['a','aah',[['🍎','apple'],['🐜','ant'],['🐊','alligator']]],
- ['b','buh',[['👜','bag'],['🦇','bat'],['🛏️','bed']]],
- ['c','kuh',[['🐱','cat'],['🧢','cap'],['🚗','car']]],
- ['d','duh',[['🐶','dog'],['🪆','doll'],['🦆','duck']]],
- ['e','eh',[['🥚','egg'],['🐘','elephant'],['✉️','envelope']]],
- ['f','fuh',[['🐟','fish'],['🪭','fan'],['🦊','fox']]],
- ['g','guh',[['🐐','goat'],['🎁','gift'],['🦍','gorilla']]],
- ['h','huh',[['🎩','hat'],['🐔','hen'],['🐴','horse']]],
+ ['a','aah',[['🐜','ant'],['🐊','alligator'],['🍎','apple']]],
+ ['b','buh',[['🐻','bear'],['🐦','bird'],['👜','bag']]],
+ ['c','kuh',[['🐱','cat'],['☕','cup'],['🚗','car']]],
+ ['d','duh',[['🪆','doll'],['🐶','dog'],['🦆','duck']]],
+ ['e','eh',[['🥚','egg'],['✉️','envelope'],['🐘','elephant']]],
+ ['f','fuh',[['🍴','fork'],['🐟','fish'],['🦊','fox']]],
+ ['g','guh',[['🦍','gorilla'],['👧','girl'],['🐐','goat']]],
+ ['h','huh',[['🐴','horse'],['🏠','house'],['🎩','hat']]],
  ['i','ih',[['🐛','insect'],['🖋️','ink'],['🦎','iguana']]],
  ['j','juh',[['🧃','juice'],['✈️','jet'],['🪼','jellyfish']]],
  ['k','kuh',[['🤴','king'],['🪁','kite'],['🦘','kangaroo']]],
- ['l','luh',[['🦁','lion'],['🍋','lemon'],['🍃','leaf']]],
- ['m','muh',[['🐵','monkey'],['🥛','milk'],['🗺️','map']]],
- ['n','nuh',[['🪺','nest'],['👃','nose'],['🧑‍⚕️','nurse']]],
+ ['l','luh',[['🦁','lion'],['🪔','lamp'],['🍋','lemon']]],
+ ['m','muh',[['🐵','monkey'],['💵','money'],['🥛','milk']]],
+ ['n','nuh',[['🪺','nest'],['🥜','nut'],['🥅','net']]],
  ['o','aw',[['🐙','octopus'],['🐂','ox'],['🫒','olive']]],
- ['p','puh',[['🐷','pig'],['🍕','pizza'],['🖊️','pen']]],
+ ['p','puh',[['🍍','pineapple'],['🐷','pig'],['🖊️','pen']]],
  ['q','kwuh',[['👸','queen'],['❓','question'],['🤫','quiet']]],
- ['r','ruh',[['🐰','rabbit'],['💍','ring'],['🤖','robot']]],
- ['s','suh',[['☀️','sun'],['🧦','sock'],['🐍','snake']]],
- ['t','tuh',[['🐯','tiger'],['🍅','tomato'],['🔟','ten']]],
+ ['r','ruh',[['🤖','robot'],['🍚','rice'],['🐰','rabbit']]],
+ ['s','suh',[['🦭','seal'],['🧼','soap'],['☀️','sun']]],
+ ['t','tuh',[['🐯','tiger'],['🐢','turtle'],['🔟','ten']]],
  ['u','uh',[['☂️','umbrella'],['⬆️','up'],['⬇️','under']]],
- ['v','vuh',[['🚐','van'],['🎻','violin'],['🌋','volcano']]],
- ['w','wuh',[['⌚','watch'],['🪟','window'],['🐺','wolf']]],
+ ['v','vuh',[['🚐','van'],['🦺','vest'],['🎻','violin']]],
+ ['w','wuh',[['⌚','watch'],['💧','water'],['🪟','window']]],
  ['x','ks',[['📦','box'],['🦊','fox'],['6️⃣','six']]],
- ['y','yuh',[['🪀','yo-yo'],['🐃','yak'],['🧶','yarn']]],
+ ['y','yuh',[['⛵','yacht'],['🪀','yo-yo'],['🐃','yak']]],
  ['z','zuh',[['🦓','zebra'],['0️⃣','zero'],['🤐','zipper']]]
 ];
-const MIS=[[0,4],[4,8],[8,12],[12,16],[16,20],[20,24],[24,26]];
+const MIS=[[0,3],[3,6],[6,9],[9,12],[12,15],[15,18],[18,22],[22,26]];
+const VID={a:'iDZlQwjJvVw',b:'56B35W-sCIs',c:'ZKHxWrnRpD4',d:'2Gx6FqXFJYs',e:'vX9fdU4E_Jk',f:'qTQTRpKZ5RU',g:'CT1YoFq4yvU',h:'-6FxsRpJ1aE',i:'teNGwijxQYI',j:'_HXoNQdU5LM',k:'YNc4pujyi2U',l:'g2kutoKwoPs',m:'a35qIi_lS_A',n:'mP0XS4BFXKo',o:'Ti4vQbYIJnY',p:'uycqgB8aVfc',q:'-WWiikWtUqI',r:'YHQMquZg1Vk',s:'yXX3ML9tT8g',t:'nu1HMj6kbRc',u:'n9oxkdgj2sQ',v:'2xZabvBGVtE',w:'NyWu9TwZlD4',x:'1DYaNzQq4lE',y:'aKE4SN0A-lw',z:'j-FlSa147Dg'};
+const STORY=['2RB7XAKz3Yc','xUFuockBHAE','Wr7r6T8Hlis','Zfko0p7TuN8','4FC__my9U_o','jFvDkgPHQlU','yeJ2E4s5ZGA','NJOcDpK-NoQ'];
+const REVIEW={1:['vPsJ45g_39o','A – F'],3:['-nlrsXLrGLE','G – L'],5:['pFhprV4Djds','M – R'],7:['XD289Is2PMQ','S – Z']};
+const INTRO='iQsENh0lM3k',WRITE='h_3qQ8H0xRc';
+const EMBED=true;
 const GAMES=[['find','👂','Listen'],['pop','🫧','Bubbles'],['web','🕸️','Web it'],['tank','🐠','Fish tank'],['mem','🃏','Match'],['paint','🖌️','Paint'],['say','🗣️','Say it']];
 const $=id=>document.getElementById(id);
 let S={stars:0,g:{}};
@@ -332,7 +354,7 @@ $('home').onclick=()=>{speechSynthesis?.cancel?.();stopGame();show(cur=='vGame'?
 
 function renderHome(){
  $('mis').innerHTML=MIS.map(([a,b],i)=>{const ls=L.slice(a,b);let n=(S.g['m'+i]||[]).length;for(let k=a;k<b;k++)n+=GAMES.filter(g=>got(k,g[0])).length;
-  return `<button class="mis" data-i="${i}"><div class="n">Mission ${i+1}</div><div class="l">${ls.map(x=>x[0].toUpperCase()+x[0]).join(' ')}</div><div class="e">${ls.map(x=>x[2][0][0]).join('')}</div><div class="ok">${starSvg} ${n} / ${ls.length*GAMES.length+2}</div></button>`}).join('');
+  return `<button class="mis" data-i="${i}"><div class="n">Unit ${i+1}</div><div class="l">${ls.map(x=>x[0].toUpperCase()+x[0]).join(' ')}</div><div class="e">${ls.map(x=>x[2][0][0]).join('')}</div><div class="ok">${starSvg} ${n} / ${ls.length*GAMES.length+2}</div></button>`}).join('');
 }
 $('mis').onclick=e=>{const b=e.target.closest('.mis');if(!b)return;thwip();mi=+b.dataset.i;li=MIS[mi][0];show('vLetter');chant()};
 
@@ -591,14 +613,14 @@ const speak=(text,who,cb)=>{text=text.replace(/\bMinh\b/g,'Ming');let done=false
  const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.8;
  if(who=='K'){u.voice=voice2||voice;u.pitch=1.55;u.rate=.92}else if(who=='W'&&voice3){u.voice=voice3;u.pitch=1}else{if(voice)u.voice=voice;u.pitch=1.05}
  u.onend=end;u.onerror=end;speechSynthesis.speak(u)};
-const an=w=>/^[aeio]/.test(w)||w=='umbrella'?'an':'a';
-const misWords=m=>{const [a,b]=MIS[m],out=[];for(let i=a;i<b;i++){const w=L[i][2].find(x=>!['up','under','quiet','question','ten','six','zero','ink','milk','juice'].includes(x[1]))||L[i][2][0];out.push([i,w])}return out};
+const an=w=>/^[aeiou]/.test(w)?'an':'a';
+const misWords=m=>{const [a,b]=MIS[m],out=[];for(let i=a;i<b;i++){const w=L[i][2].find(x=>!['up','under','quiet','question','ten','six','zero','ink','milk','juice','water','money','rice','soap'].includes(x[1]))||L[i][2][0];out.push([i,w])}return out};
 const hiL=(t,ch)=>t.replace(new RegExp(`\\b${ch}`,'gi'),m=>`<b>${m}</b>`);
 const gotX=(m,k)=>(S.g['m'+m]||[]).includes(k);
 function renderExtra(){
- $('extra').innerHTML=[['song','🎵','Mission song','Hát theo bài'],['talk','💬','Mission talk','Hội thoại']].map(([k,ic,nm,vi])=>`<button class="xbtn" data-x="${k}"><span class="gi">${ic}</span><span>${nm}<small>${vi}: ${L.slice(...MIS[mi]).map(x=>x[0].toUpperCase()).join(' ')}</small></span>${gotX(mi,k)?'<svg class="gs" viewBox="0 0 24 24"><use href="#star"/></svg>':''}</button>`).join('');
+ const x=L[li],u=mi;$('extra').innerHTML=`<button class="xbtn v" data-vid="${VID[x[0]]}" data-vt="Letter ${U(li)}"><span class="gi">📺</span><span>Video: Letter ${U(li)}<small>Bài học chữ ${U(li)} trong sách</small></span></button><button class="xbtn v" data-vid="${STORY[u]}" data-vt="Unit ${u+1} story"><span class="gi">📖</span><span>Unit ${u+1} story<small>Truyện của bài ${u+1}</small></span></button>`+(REVIEW[u]?`<button class="xbtn v" data-vid="${REVIEW[u][0]}" data-vt="Review song ${REVIEW[u][1]}"><span class="gi">🎶</span><span>Review song<small>Bài hát ôn ${REVIEW[u][1]}</small></span></button>`:'')+[['song','🎵','Sing with Webby','Hát theo bài'],['talk','💬','Talk with Minh','Hội thoại']].map(([k,ic,nm,vi])=>`<button class="xbtn" data-x="${k}"><span class="gi">${ic}</span><span>${nm}<small>${vi}: ${L.slice(...MIS[mi]).map(x=>x[0].toUpperCase()).join(' ')}</small></span>${gotX(mi,k)?'<svg class="gs" viewBox="0 0 24 24"><use href="#star"/></svg>':''}</button>`).join('');
 }
-$('extra').onclick=e=>{const b=e.target.closest('.xbtn');if(!b)return;thwip();startX(b.dataset.x)};
+$('extra').onclick=e=>{const b=e.target.closest('.xbtn');if(!b||b.dataset.vid)return;thwip();startX(b.dataset.x)};
 function startX(k){
  stopGame();show('vGame');$('gl').textContent='M'+(mi+1);$('prog').innerHTML='';
  G={id:k,t:MIS[mi][0],m:mi};stage.classList.add('scroll');
@@ -669,6 +691,14 @@ function talkGame(){
  stage.querySelector('.talk').addEventListener('click',e=>{const b=e.target.closest('.sb');if(!b||mode)return;const j=+b.parentNode.dataset.j;mark(j);speak(T[j][1],T[j][0])});
  ask('Tap Listen!','Tap listen!');
 }
+
+/* ---------- lesson videos (YouTube) ---------- */
+const vm=document.createElement('div');vm.id='vmod';document.body.appendChild(vm);
+function playVid(id,title){speechSynthesis?.cancel?.();clearTimeout(sayT);
+ const url='https://www.youtube.com/watch?v='+id;
+ vm.innerHTML=`<div class="box"><div class="hd"><span></span><button class="btn red round" id="vClose" aria-label="Close">&#10005;</button></div>${EMBED?`<div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="video"></iframe></div>`:`<div class="ext"><div style="font-size:64px">📺</div><a class="btn red" href="${url}" target="_blank" rel="noopener">&#9654; Xem trên YouTube</a><div>Bản trong Claude không phát video trực tiếp được. Bản trên iPhone (GitHub) phát ngay trong app.</div></div>`}</div>`;
+ vm.querySelector('.hd span').textContent=title;vm.classList.add('on');$('vClose').onclick=()=>{vm.classList.remove('on');vm.innerHTML=''}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vid]');if(b){e.preventDefault();thwip();playVid(b.dataset.vid,b.dataset.vt)}});
 
 upStars();renderHome();
 }
