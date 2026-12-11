@@ -306,7 +306,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* speech + sound */
 let voice=null;
-const pickV=()=>{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/i.test(x.lang)&&/female|samantha|google us/i.test(x.name))||v.find(x=>/en-US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null};
+const ODD=/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|ralph|kathy|fred|grandma|grandpa|rocko|shelley|eddy|flo|reed|sandy|hysterical|deranged|pipe|princess|eloquence/i;
+const pickV=()=>{const v=speechSynthesis.getVoices().filter(x=>!ODD.test(x.name));voice=v.find(x=>/en-US/i.test(x.lang)&&/female|samantha|google us/i.test(x.name))||v.find(x=>/en-US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null};
 if('speechSynthesis' in window){pickV();speechSynthesis.onvoiceschanged=pickV}
 let sayT=0;
 const say=(t,rate=.8)=>{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();clearTimeout(sayT);
@@ -578,13 +579,14 @@ function sayIt(){
 
 /* ---------- mission song and talk ---------- */
 let voice2=null;
-const pickV2=()=>{try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));voice2=v.find(x=>x!==voice&&/en-US/i.test(x.lang))||v.find(x=>x!==voice)||null}catch(e){}};
+const KV=['Karen','Moira','Tessa','Martha','Catherine','Google UK English Female','Microsoft Jenny','Microsoft Aria','Microsoft Zira','Nicky','Samantha'];
+const pickV2=()=>{try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)&&!ODD.test(x.name)&&x!==voice);voice2=null;for(const n of KV){const f=v.find(x=>x.name.includes(n));if(f){voice2=f;break}}}catch(e){}};
 if('speechSynthesis' in window){pickV2();speechSynthesis.addEventListener?.('voiceschanged',pickV2)}
 const speak=(text,who,cb)=>{let done=false;const end=()=>{if(!done){done=true;clearTimeout(tm);cb&&cb()}};
  const tm=setTimeout(end,1600+text.split(' ').length*650);
  if(!('speechSynthesis' in window))return;
  const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.8;
- if(who=='K'){u.voice=voice2||voice;u.pitch=voice2?1.3:1.6}else{if(voice)u.voice=voice;u.pitch=1.05}
+ if(who=='K'){u.voice=voice2||voice;u.pitch=voice2?1.1:1.25}else{if(voice)u.voice=voice;u.pitch=1.05}
  u.onend=end;u.onerror=end;speechSynthesis.speak(u)};
 const an=w=>/^[aeio]/.test(w)||w=='umbrella'?'an':'a';
 const misWords=m=>{const [a,b]=MIS[m],out=[];for(let i=a;i<b;i++){const w=L[i][2].find(x=>!['up','under','quiet','question','ten','six','zero','ink','milk','juice'].includes(x[1]))||L[i][2][0];out.push([i,w])}return out};
