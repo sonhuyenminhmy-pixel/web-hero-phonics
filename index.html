@@ -171,7 +171,7 @@ body{background:var(--blue2);color:var(--white);font:900 17px/1.3 Nunito,system-
  <div class="hello"><svg viewBox="0 0 120 120"><use href="#mascot"/></svg>
   <div class="bubble">Hi, hero! Pick a mission!<small>Chạm vào một nhiệm vụ để học chữ cái. Bật âm lượng nhé!</small></div></div>
  <div class="missions" id="mis"></div>
- <p class="tip">Gợi ý cho bố mẹ: mỗi chữ cái có thẻ học (chạm chữ to để nghe chant "A, aah, aah, apple", chạm tranh để nghe từ) và 6 trò chơi riêng: 👂 nghe và chọn tranh, 🫧 bóng bay chữ cái, 🕸️ bắt tranh có âm đầu, 🐠 kéo tranh có âm đầu thả vào bể cá, 🃏 lật thẻ tìm cặp, 🖌️ tô chữ bằng ngón tay, 🗣️ flashcard: lật thẻ, con nói từ, app nghe và chấm (app tự chấm). Trò nào cũng có giọng đọc hướng dẫn, con chỉ cần nghe và nhìn. Mỗi trò hoàn thành được 1 sao, lưu trên máy này.</p>
+ <p class="tip">Gợi ý cho bố mẹ: mỗi chữ cái có thẻ học (chạm chữ to để nghe chữ và 3 từ, chạm tranh để nghe từ) và 6 trò chơi riêng: 👂 nghe và chọn tranh, 🫧 bóng bay chữ cái, 🕸️ bắt tranh có âm đầu, 🐠 kéo tranh có âm đầu thả vào bể cá, 🃏 lật thẻ tìm cặp, 🖌️ tô chữ bằng ngón tay, 🗣️ flashcard: lật thẻ, con nói từ, app nghe và chấm (app tự chấm). Trò nào cũng có giọng đọc hướng dẫn, con chỉ cần nghe và nhìn. Mỗi trò hoàn thành được 1 sao, lưu trên máy này.</p>
 </div></section>
 
 <section class="view" id="vLetter"><div class="wrap">
@@ -269,7 +269,10 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let voice=null;
 const pickV=()=>{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/i.test(x.lang)&&/female|samantha|google us/i.test(x.name))||v.find(x=>/en-US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null};
 if('speechSynthesis' in window){pickV();speechSynthesis.onvoiceschanged=pickV}
-const say=(t,rate=.8)=>{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();t.split('|').forEach(p=>{const u=new SpeechSynthesisUtterance(p);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;u.pitch=1.15;speechSynthesis.speak(u)})};
+let sayT=0;
+const say=(t,rate=.8)=>{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();clearTimeout(sayT);
+ sayT=setTimeout(()=>t.split('|').forEach(p=>{const u=new SpeechSynthesisUtterance(p);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;u.pitch=1.15;speechSynthesis.speak(u)}),120)};
+if('speechSynthesis' in window)document.addEventListener('pointerdown',()=>{try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}},{once:true});
 let ac=null;
 const tone=(f,d,type='square',g=.08,slide=0)=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}};
 const thwip=()=>tone(1400,.25,'sawtooth',.06,200);
@@ -303,9 +306,9 @@ function renderLetter(){
  $('next').style.visibility=li<b-1?'visible':'hidden';
 }
 const popEl=el=>{el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')};
-const chant=()=>{const x=L[li];say(`${U(li)}.|${x[1]}, ${x[1]}.|${x[2].map(w=>w[1]).join('. ')}.`)};
+const chant=()=>{const x=L[li];say(`${U(li)}.|${x[2].map(w=>w[1]).join('. ')}.`)};
 $('big').onclick=()=>{popEl($('big'));chant()};
-$('chant').onclick=()=>{const x=L[li];say(x[2].map(([,w])=>`${U(li)}. ${x[1]}, ${x[1]}. ${w}.`).join('|'))};
+$('chant').onclick=()=>{const x=L[li];say(x[2].map(([,w])=>`${U(li)} is for ${w}.`).join('|'))};
 $('words').onclick=e=>{const b=e.target.closest('.word');if(!b)return;popEl(b);say(b.dataset.w)};
 $('dots').onclick=e=>{const b=e.target.closest('.dot');if(!b)return;li=+b.dataset.k;renderLetter();thwip();chant()};
 $('prev').onclick=()=>{li--;renderLetter();chant()};
@@ -356,7 +359,7 @@ function find(){
   stage.innerHTML=`<div class="grid" style="${cols(3,240)}">${opts.map(o=>`<button class="opt emo bob" style="animation-delay:${rnd(9)/10}s" data-w="${o[1]}" aria-label="${o[1]}">${o[0]}</button>`).join('')}</div>`;
   ask(`Where is the ${w[1]}?`);
   stage.querySelector('.grid').onclick=async e=>{const b=e.target.closest('.opt');if(!b||G.busy)return;
-   if(b.dataset.w==w[1]){G.busy=true;webIt(b);ding();say(`${cheer()}|${w[1]}.|${U(t)}, ${L[t][1]}, ${w[1]}.`);r++;prog(N,r);await sleep(2600);if(!G||G.id!='find')return;r>=N?finish():round()}
+   if(b.dataset.w==w[1]){G.busy=true;webIt(b);ding();say(`${w[1]}! ${cheer()}`);r++;prog(N,r);await sleep(2200);if(!G||G.id!='find')return;r>=N?finish():round()}
    else{shake(b);say(`That's ${b.dataset.w}.|Where is the ${w[1]}?`)}};
  };
  round();
@@ -369,9 +372,9 @@ function pop(){
  const items=shuffle([lt.toUpperCase(),lt,lt.toUpperCase(),lt,...pool.map(i=>Math.random()<.5?L[i][0]:L[i][0].toUpperCase())]);
  let left=4;prog(4,0);
  stage.innerHTML=`<div class="grid" style="${cols(3,170)}">${items.map(c=>`<button class="opt bob" style="animation-delay:${rnd(12)/10}s" data-c="${c}">${c}</button>`).join('')}</div>`;
- ask(`Pop the ${U(t)}! ${L[t][1]}, ${L[t][1]}!`,`Pop the bubbles with ${U(t)}!|${L[t][1]}, ${L[t][1]}!`);
+ ask(`Pop the ${U(t)} bubbles!`,`Pop the bubbles with ${U(t)}!`);
  stage.querySelector('.grid').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.classList.contains('gone'))return;
-  if(b.dataset.c.toLowerCase()==lt){b.classList.remove('bob');b.classList.add('gone');popS();left--;prog(4,4-left);say(left?`${L[t][1]}!`:`${cheer()}|${U(t)}, ${L[t][1]}, ${L[t][1]}!`);if(!left)setTimeout(()=>G&&G.id=='pop'&&finish(),1800)}
+  if(b.dataset.c.toLowerCase()==lt){b.classList.remove('bob');b.classList.add('gone');popS();left--;prog(4,4-left);say(left?`${U(t)}!`:`${U(t)}! ${cheer()}`);if(!left)setTimeout(()=>G&&G.id=='pop'&&finish(),1800)}
   else{shake(b);say(`That's ${b.dataset.c.toUpperCase()}.|Find ${U(t)}!`)}};
 }
 
@@ -380,11 +383,11 @@ function web(){
  const t=G.t,items=shuffle([...L[t][2].map(w=>[...w,1]),...others(t,3).map(w=>[...w,0])]);
  let left=3;prog(3,0);
  stage.innerHTML=`<div class="grid" style="${cols(3,200)}">${items.map(w=>`<button class="opt emo" data-w="${w[1]}" data-ok="${w[2]}" aria-label="${w[1]}">${w[0]}</button>`).join('')}</div>`;
- ask(`Web the ${U(t)} pictures! ${L[t][1]}, ${L[t][1]}`,`Catch the ${U(t)} pictures!|${L[t][1]}, ${L[t][1]}!`);
+ ask(`Web the ${U(t)} pictures!`,`Catch the ${U(t)} pictures!`);
  stage.querySelector('.grid').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.classList.contains('yes'))return;
   const w=b.dataset.w;
-  if(b.dataset.ok=='1'){webIt(b);ding();left--;prog(3,3-left);say(`${w}!|${L[t][1]}, ${w}!`);if(!left)setTimeout(()=>{if(G&&G.id=='web'){say(cheer());finish()}},2400)}
-  else{shake(b);say(`${w}.|No ${L[t][1]}.`)}};
+  if(b.dataset.ok=='1'){webIt(b);ding();left--;prog(3,3-left);say(`${w}!`);if(!left)setTimeout(()=>{if(G&&G.id=='web')finish()},1800)}
+  else{shake(b);say(`Oops! ${w}.`)}};
 }
 
 
@@ -396,7 +399,7 @@ function tank(){
  stage.innerHTML=`<div class="tg"><div class="tray">${items.map((w,i)=>`<button class="itm" data-i="${i}" aria-label="${w[1]}">${w[0]}</button>`).join('')}</div>
   <div class="tank" id="tank"><svg class="deco" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 90 Q25 84 50 90 T100 88 V100 H0z" fill="#f3d38a"/>${seaweed}<circle cx="60" cy="94" r="2" fill="#e88a5a"/><circle cx="66" cy="95" r="1.4" fill="#fff"/></svg>
   <div class="lbl">${U(t)}${L[t][0]}</div>${[12,35,58,83].map((x,i)=>`<i class="bub" style="left:${x}%;--d:${4+i}s;animation-delay:${i*.9}s"></i>`).join('')}</div></div>`;
- ask(`Put the ${U(t)} pictures in the tank! ${L[t][1]}, ${L[t][1]}`,`Put the ${U(t)} pictures in the fish tank!|${L[t][1]}, ${L[t][1]}!`);
+ ask(`Put the ${U(t)} pictures in the tank!`,`Put the ${U(t)} pictures in the fish tank!`);
  const tk=$('tank');
  const inTank=(x,y)=>{const r=tk.getBoundingClientRect();return x>r.left&&x<r.right&&y>r.top-20&&y<r.bottom};
  const addFish=(emo,x)=>{const r=tk.getBoundingClientRect(),f=document.createElement('span');f.className='fish';f.textContent=emo;
@@ -406,14 +409,14 @@ function tank(){
   const w=items[+b.dataset.i];let sx=0,sy=0,drag=false,down=false;
   b.onpointerdown=e=>{if(b.classList.contains('used'))return;down=true;drag=false;sx=e.clientX;sy=e.clientY;b.classList.remove('home');b.setPointerCapture(e.pointerId)};
   b.onpointermove=e=>{if(!down)return;
-   if(!drag&&Math.hypot(e.clientX-sx,e.clientY-sy)>8){drag=true;b.classList.add('drag');say(w[1])}
+   if(!drag&&Math.hypot(e.clientX-sx,e.clientY-sy)>8){drag=true;b.classList.add('drag')}
    if(drag){b.style.transform=`translate(${e.clientX-sx}px,${e.clientY-sy}px) scale(1.12)`;tk.classList.toggle('hot',inTank(e.clientX,e.clientY))}};
   const reset=()=>{b.classList.remove('drag');b.style.transform=''};
   b.onpointerup=b.onpointercancel=e=>{if(!down)return;down=false;tk.classList.remove('hot');
    if(!drag){popEl(b);say(w[1]);return}
    if(inTank(e.clientX,e.clientY)&&w[2]){reset();b.classList.add('used');addFish(w[0],e.clientX);ding();left--;prog(3,3-left);
-    say(`${cheer()}|${w[1]}!|${L[t][1]}, ${w[1]}!`);if(!left)setTimeout(()=>{if(on&&G&&G.id=='tank')finish()},2600)}
-   else{if(inTank(e.clientX,e.clientY)){oops();say(`${w[1]}.|No ${L[t][1]}.|Find ${L[t][1]}!`)}
+    say(`${w[1]}! ${cheer()}`);if(!left)setTimeout(()=>{if(on&&G&&G.id=='tank')finish()},2200)}
+   else{if(inTank(e.clientX,e.clientY)){oops();say(`Oops! ${w[1]}.`)}
     b.classList.add('home');b.classList.remove('drag');b.style.transform=''}};
  });
 }
@@ -428,7 +431,7 @@ function mem(){
   const w=cards[+b.dataset.i];b.classList.remove('back');popEl(b);b.classList.add('flip');tone(700,.08,'triangle',.1);say(w[1]);open.push(b);
   if(open.length==2){lock=true;const [p,q]=open,ok=cards[+p.dataset.i][1]==cards[+q.dataset.i][1];
    setTimeout(()=>{if(!G||G.id!='mem')return;
-    if(ok){p.classList.add('done');q.classList.add('done');ding();pairs++;prog(3,pairs);say(`${cheer()}|${w[1]}, ${w[1]}!`);if(pairs==3)setTimeout(()=>G&&G.id=='mem'&&finish(),1700)}
+    if(ok){p.classList.add('done');q.classList.add('done');ding();pairs++;prog(3,pairs);say(`${w[1]}! ${cheer()}`);if(pairs==3)setTimeout(()=>G&&G.id=='mem'&&finish(),1700)}
     else{p.classList.add('back');q.classList.add('back')}
     open=[];lock=false},ok?500:1300)}};
 }
@@ -456,7 +459,7 @@ function paint(){
   for(let i=0;i<pts.length;i++)if(!hit[i]&&(pts[i][0]-x)**2+(pts[i][1]-y)**2<R*R){hit[i]=1;done++}
   if(pts.length&&done/pts.length>.8){busy=true;nextStep()}};
  const nextStep=async()=>{cx.save();cx.globalCompositeOperation='source-atop';cx.fillStyle='#e3262e';cx.fillRect(0,0,cv.width,cv.height);cx.restore();ding();s++;prog(2,s);
-  say(`${cheer()}|${s==1?'Big':'Little'} ${U(t)}! ${L[t][1]}, ${L[t][1]}!`);await sleep(2300);if(!on||!G||G.id!='paint')return;
+  say(`${s==1?'Big':'Little'} ${U(t)}! ${cheer()}`);await sleep(2300);if(!on||!G||G.id!='paint')return;
   if(s<2){busy=false;draw();ask(`Paint the little ${L[t][0]}!`)}else finish()};
  let down=false;
  const pos=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
@@ -527,7 +530,7 @@ function sayIt(){
    if(!heard.trim()){$('heard').textContent='';if(tries<3){decided=false;say(`I can't hear you.|Tap the mic and say ${w[1]}!`);return}}
    else{oops();shake(fc())}
    if(tries>=3){say(`Good try!|It's ${w[1]}.|${w[1]}.`);r++;prog(3,r);next(3200)}else{decided=false;say(`Listen.|${w[1]}.|Your turn!`,.7)}};
-  function win(){if(decided&&fc().classList.contains('yes'))return;decided=true;webIt(fc());fc().classList.add('yes');ding();say(`${cheer()}|${w[1]}!|${U(t)}, ${L[t][1]}, ${w[1]}.`);r++;prog(3,r);next(2800)}
+  function win(){if(decided&&fc().classList.contains('yes'))return;decided=true;webIt(fc());fc().classList.add('yes');ding();say(`${w[1]}! ${cheer()}`);r++;prog(3,r);next(2400)}
  };
  const next=ms=>{clearTimeout(timer);setTimeout(()=>{if(!G||G.id!='say')return;r>=3?(fcCheck=null,finish()):round()},ms)};
  round();
