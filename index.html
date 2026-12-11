@@ -201,7 +201,7 @@ body{background:var(--blue2);color:var(--white);font:900 17px/1.3 Nunito,system-
  <div class="hello"><svg viewBox="0 0 120 120"><use href="#mascot"/></svg>
   <div class="bubble">Hi, hero! Pick a mission!<small>Chạm vào một nhiệm vụ để học chữ cái. Bật âm lượng nhé!</small></div></div>
  <div class="missions" id="mis"></div>
- <p class="tip">Gợi ý cho bố mẹ: mỗi chữ cái có thẻ học (chạm chữ to để nghe chữ và 3 từ, chạm tranh để nghe từ) và 6 trò chơi riêng: 👂 nghe và chọn tranh, 🫧 bóng bay chữ cái, 🕸️ bắt tranh có âm đầu, 🐠 kéo tranh có âm đầu thả vào bể cá, 🃏 lật thẻ tìm cặp, 🖌️ tô chữ bằng ngón tay, 🗣️ flashcard: lật thẻ, con nói từ, app nghe và chấm (app tự chấm). Trò nào cũng có giọng đọc hướng dẫn, con chỉ cần nghe và nhìn. Mỗi bài còn có 🎵 bài hát và 💬 hội thoại (con đóng vai chính mình: Nhật Minh, nói vào micro). Mỗi trò hoàn thành được 1 sao, lưu trên máy này.</p>
+ <p class="tip">Gợi ý cho bố mẹ: mỗi chữ cái có thẻ học (chạm chữ to để nghe chữ và 3 từ, chạm tranh để nghe từ) và 6 trò chơi riêng: 👂 nghe và chọn tranh, 🫧 bóng bay chữ cái, 🕸️ bắt tranh có âm đầu, 🐠 kéo tranh có âm đầu thả vào bể cá, 🃏 lật thẻ tìm cặp, 🖌️ tô chữ bằng ngón tay, 🗣️ flashcard: lật thẻ, con nói từ, app nghe và chấm (app tự chấm). Trò nào cũng có giọng đọc hướng dẫn, con chỉ cần nghe và nhìn. Mỗi bài còn có 🎵 bài hát và 💬 hội thoại (con đóng vai chính mình: Minh, nói vào micro). Mỗi trò hoàn thành được 1 sao, lưu trên máy này.</p>
 </div></section>
 
 <section class="view" id="vLetter"><div class="wrap">
@@ -311,7 +311,7 @@ const ODD=/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|orga
 const pickV=()=>{const v=speechSynthesis.getVoices().filter(x=>!ODD.test(x.name));voice=v.find(x=>/en-US/i.test(x.lang)&&/female|samantha|google us/i.test(x.name))||v.find(x=>/en-US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null};
 if('speechSynthesis' in window){pickV();speechSynthesis.onvoiceschanged=pickV}
 let sayT=0;
-const say=(t,rate=.8)=>{t=t.replace(/Nhật Minh/g,'Nyut Ming');if(!('speechSynthesis' in window))return;speechSynthesis.cancel();clearTimeout(sayT);
+const say=(t,rate=.8)=>{t=t.replace(/\bMinh\b/g,'Ming');if(!('speechSynthesis' in window))return;speechSynthesis.cancel();clearTimeout(sayT);
  sayT=setTimeout(()=>t.split('|').forEach(p=>{const u=new SpeechSynthesisUtterance(p);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;u.pitch=1.15;speechSynthesis.speak(u)}),120)};
 if('speechSynthesis' in window)document.addEventListener('pointerdown',()=>{try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}},{once:true});
 let ac=null;
@@ -580,14 +580,16 @@ function sayIt(){
 
 /* ---------- mission song and talk ---------- */
 let voice2=null;
-const KV=['Aaron','Daniel','Arthur','Gordon','Oliver','Rishi','Google UK English Male','Microsoft Guy','Microsoft Davis','Microsoft David','Microsoft Mark','Alex','Tom'];
-const pickV2=()=>{try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)&&!ODD.test(x.name)&&x!==voice);voice2=null;for(const n of KV){const f=v.find(x=>x.name.includes(n));if(f){voice2=f;break}}}catch(e){}};
+const KV=['Samantha','Nicky','Karen','Moira','Tessa','Google US English','Microsoft Aria','Microsoft Jenny','Microsoft Zira'];
+const MV=['Aaron','Daniel','Arthur','Gordon','Oliver','Google UK English Male','Microsoft Guy','Microsoft David','Microsoft Mark'];
+let voice3=null;
+const pickV2=()=>{try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)&&!ODD.test(x.name));const by=l=>{for(const n of l){const f=v.find(x=>x.name.includes(n));if(f)return f}return null};voice2=by(KV);voice3=by(MV)}catch(e){}};
 if('speechSynthesis' in window){pickV2();speechSynthesis.addEventListener?.('voiceschanged',pickV2)}
-const speak=(text,who,cb)=>{text=text.replace(/Nhật Minh/g,'Nyut Ming');let done=false;const end=()=>{if(!done){done=true;clearTimeout(tm);cb&&cb()}};
+const speak=(text,who,cb)=>{text=text.replace(/\bMinh\b/g,'Ming');let done=false;const end=()=>{if(!done){done=true;clearTimeout(tm);cb&&cb()}};
  const tm=setTimeout(end,1600+text.split(' ').length*650);
  if(!('speechSynthesis' in window))return;
  const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.8;
- if(who=='K'){u.voice=voice2||voice;u.pitch=voice2?1.45:1.5;u.rate=.85}else{if(voice)u.voice=voice;u.pitch=1.05}
+ if(who=='K'){u.voice=voice2||voice;u.pitch=1.55;u.rate=.92}else if(who=='W'&&voice3){u.voice=voice3;u.pitch=1}else{if(voice)u.voice=voice;u.pitch=1.05}
  u.onend=end;u.onerror=end;speechSynthesis.speak(u)};
 const an=w=>/^[aeio]/.test(w)||w=='umbrella'?'an':'a';
 const misWords=m=>{const [a,b]=MIS[m],out=[];for(let i=a;i<b;i++){const w=L[i][2].find(x=>!['up','under','quiet','question','ten','six','zero','ink','milk','juice'].includes(x[1]))||L[i][2][0];out.push([i,w])}return out};
@@ -624,16 +626,16 @@ function song(){
  const draw=()=>{const l=lines[k];$('sp').innerHTML=l.p.map(x=>`<span style="${/^[A-Z][a-z]$/.test(x)?'font-family:Fredoka,sans-serif;font-weight:700;color:#13328a':''}">${x}</span>`).join('');$('st').innerHTML=l.c?hiL(l.t,l.c):l.t;$('sb').style.width=(k/(lines.length-1)*100)+'%';const s=$('sl');s.classList.remove('beat');void s.offsetWidth;s.classList.add('beat')};
  const stop=()=>{on=false;gen++;beat(false);speechSynthesis?.cancel?.();clearTimeout(sayT);$('sPlay').innerHTML='&#9654; Play'};
  G.stop=stop;
- const step=g=>{if(g!=gen||!on)return;draw();speak(lines[k].t,'W',()=>setTimeout(()=>{if(g!=gen||!on)return;k++;if(k>=lines.length){stop();k=lines.length-1;draw();finishX()}else step(g)},350))};
+ const step=g=>{if(g!=gen||!on)return;draw();speak(lines[k].t,'S',()=>setTimeout(()=>{if(g!=gen||!on)return;k++;if(k>=lines.length){stop();k=lines.length-1;draw();finishX()}else step(g)},350))};
  $('sPlay').onclick=()=>{if(on){stop();return}speechSynthesis?.cancel?.();clearTimeout(sayT);on=true;beat(true);$('sPlay').innerHTML='&#10074;&#10074; Pause';if(k>=lines.length-1)k=0;const g=++gen;setTimeout(()=>step(g),700)};
  $('sRe').onclick=()=>{stop();k=0;draw()};
  ask('Tap Play and sing!','Tap play and sing with Webby!');draw();
 }
 function talkGame(){
- const ws=misWords(G.m),T=[['W',"Hello! I'm Webby."],['K',"Hi, Webby! I'm Nhật Minh.",null,'hi']];
+ const ws=misWords(G.m),T=[['W',"Hello! I'm Webby."],['K',"Hi, Webby! I'm Minh.",null,'hi']];
  ws.forEach(([i,w])=>{T.push(['W','What is it?',w[0]],['K',`It's ${an(w[1])} ${w[1]}.`,w[0],w[1]])});
  if(ws.length>1){const a=ws[0][1][1],b=ws[1][1][1],bp=ws[1][1][0];T.push(['W',`Is it ${an(a)} ${a}?`,bp],['K',`No, it isn't. It's ${an(b)} ${b}.`,bp,b],['W',`Is it ${an(b)} ${b}?`,bp],['K','Yes, it is!',bp,'yes'])}
- T.push(['W','Goodbye, Nhật Minh!'],['K','Bye-bye, Webby!',null,'bye']);
+ T.push(['W','Goodbye, Minh!'],['K','Bye-bye, Webby!',null,'bye']);
  Object.assign(ALT,{hi:['hey','hello','high','hai'],yes:['yeah','yep','yess','yea'],bye:['goodbye','by','buy','bye bye','bi']});
  let gen=0,mode='',tries=0,decided=true,timer=0;
  stage.innerHTML=`<div class="talk"><div class="ttop"><button class="btn red" id="tPlay">&#9654; Listen</button><button class="btn" id="tMe">&#127908; Your turn</button></div>
@@ -643,7 +645,7 @@ function talkGame(){
  const mark=j=>{rows.forEach((r,x)=>{r.classList.toggle('on',x==j);r.classList.toggle('done',x<j);r.classList.remove('ask')});if(rows[j])rows[j].scrollIntoView({block:'nearest',behavior:'smooth'})};
  const stop=()=>{gen++;mode='';fcCheck=null;decided=true;clearTimeout(timer);beat(false);speechSynthesis?.cancel?.();clearTimeout(sayT);if(D&&D.active())D.stop().catch(()=>{});$('tPlay').innerHTML='&#9654; Listen'};
  G.stop=stop;
- const run=(j,g)=>{if(g!=gen)return;if(j>=T.length){mark(T.length);if(mode=='me'){mode='';finishX()}else{mode='';$('tPlay').innerHTML='&#9654; Listen';ask('Now your turn! You are Nhật Minh.','Now your turn! You are Nhật Minh.')}return}
+ const run=(j,g)=>{if(g!=gen)return;if(j>=T.length){mark(T.length);if(mode=='me'){mode='';finishX()}else{mode='';$('tPlay').innerHTML='&#9654; Listen';ask('Now your turn! You are Minh.','Now your turn! You are Minh.')}return}
   mark(j);const [who,t,,key]=T[j];
   if(mode=='me'&&who=='K'&&D){rows[j].classList.add('ask');tries=0;$('heard').textContent='';
    ask('Your turn! Tap the mic and say it.','Your turn!');
