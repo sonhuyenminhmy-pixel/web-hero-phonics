@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <title>Web Hero Phonics</title>
-<meta name="claude:search" content="A colourful alphabet phonics app for toddlers with a red and blue spider-hero theme. Each letter has a learning card with its sound and three picture words, plus five listen-and-look games: find the picture, pop the letter bubbles, web the pictures that start with the sound, a fish tank game where the child drags pictures that start with the sound into an aquarium, a memory flip game, painting the letter with a finger, and a sing-along song and a short two-character dialogue for each mission, and talking flashcards where the child flips a card and says the word aloud to be checked. It looks like a comic book city at night with webs and a friendly masked spider mascot.">
+<meta name="claude:search" content="A colourful alphabet phonics app for toddlers with a red and blue spider-hero theme. Each letter has a learning card with its sound and three picture words, plus five listen-and-look games: find the picture, pop the letter bubbles, web the pictures that start with the sound, a fish tank game where the child drags pictures that start with the sound into an aquarium, a memory flip game, painting the letter with a finger, and a sing-along song and a short dialogue between the spider mascot and a boy hero for each mission, and talking flashcards where the child flips a card and says the word aloud to be checked. It looks like a comic book city at night with webs and a friendly masked spider mascot.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@600;700&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
 <style>
@@ -201,7 +201,7 @@ body{background:var(--blue2);color:var(--white);font:900 17px/1.3 Nunito,system-
  <div class="hello"><svg viewBox="0 0 120 120"><use href="#mascot"/></svg>
   <div class="bubble">Hi, hero! Pick a mission!<small>Chạm vào một nhiệm vụ để học chữ cái. Bật âm lượng nhé!</small></div></div>
  <div class="missions" id="mis"></div>
- <p class="tip">Gợi ý cho bố mẹ: mỗi chữ cái có thẻ học (chạm chữ to để nghe chữ và 3 từ, chạm tranh để nghe từ) và 6 trò chơi riêng: 👂 nghe và chọn tranh, 🫧 bóng bay chữ cái, 🕸️ bắt tranh có âm đầu, 🐠 kéo tranh có âm đầu thả vào bể cá, 🃏 lật thẻ tìm cặp, 🖌️ tô chữ bằng ngón tay, 🗣️ flashcard: lật thẻ, con nói từ, app nghe và chấm (app tự chấm). Trò nào cũng có giọng đọc hướng dẫn, con chỉ cần nghe và nhìn. Mỗi bài còn có 🎵 bài hát và 💬 hội thoại (con đóng vai Kitty, nói vào micro). Mỗi trò hoàn thành được 1 sao, lưu trên máy này.</p>
+ <p class="tip">Gợi ý cho bố mẹ: mỗi chữ cái có thẻ học (chạm chữ to để nghe chữ và 3 từ, chạm tranh để nghe từ) và 6 trò chơi riêng: 👂 nghe và chọn tranh, 🫧 bóng bay chữ cái, 🕸️ bắt tranh có âm đầu, 🐠 kéo tranh có âm đầu thả vào bể cá, 🃏 lật thẻ tìm cặp, 🖌️ tô chữ bằng ngón tay, 🗣️ flashcard: lật thẻ, con nói từ, app nghe và chấm (app tự chấm). Trò nào cũng có giọng đọc hướng dẫn, con chỉ cần nghe và nhìn. Mỗi bài còn có 🎵 bài hát và 💬 hội thoại (con đóng vai chính mình: Nhật Minh, nói vào micro). Mỗi trò hoàn thành được 1 sao, lưu trên máy này.</p>
 </div></section>
 
 <section class="view" id="vLetter"><div class="wrap">
@@ -234,11 +234,12 @@ body{background:var(--blue2);color:var(--white);font:900 17px/1.3 Nunito,system-
   <symbol id="star" viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.5 7 .9-5.1 4.9 1.3 7L12 17.7 5.7 21l1.3-7L1.9 9.2l7-.9z" fill="#ffd23f" stroke="#101426" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   <symbol id="kitty" viewBox="0 0 120 120">
    <ellipse cx="60" cy="112" rx="32" ry="6" fill="#000" opacity=".3"/>
-   <path d="M22 40L18 8l30 18M98 40l4-32-30 18" fill="#2c5fd8" stroke="#101426" stroke-width="5" stroke-linejoin="round"/>
-   <circle cx="60" cy="64" r="44" fill="#2c5fd8" stroke="#101426" stroke-width="5"/>
-   <path d="M28 52c8-10 20-10 26 0-6 10-20 10-26 0zM92 52c-8-10-20-10-26 0 6 10 20 10 26 0z" fill="#ffd23f" stroke="#101426" stroke-width="4"/>
-   <path d="M56 70h8l-4 5z" fill="#ff8a8f" stroke="#101426" stroke-width="2.5" stroke-linejoin="round"/>
-   <path d="M48 82q12 9 24 0M20 72l18 2M20 82l18-3M100 72l-18 2M100 82l-18-3" stroke="#101426" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+   <circle cx="60" cy="64" r="42" fill="#ffd9b8" stroke="#101426" stroke-width="5"/>
+   <path d="M20 58C18 28 38 14 60 14s44 12 40 44c-6-10-14-16-22-18 2 6 0 10-4 12-2-8-10-14-22-14-10 0-18 6-22 16-2-6-6-6-10 4z" fill="#2a1d18" stroke="#101426" stroke-width="4" stroke-linejoin="round"/>
+   <path d="M20 60c10-6 70-6 80 0l-2 16c-8 4-20 4-26-2-4-4-20-4-24 0-6 6-18 6-26 2z" fill="#2c5fd8" stroke="#101426" stroke-width="4" stroke-linejoin="round"/>
+   <ellipse cx="44" cy="66" rx="8" ry="6" fill="#fff" stroke="#101426" stroke-width="3"/><ellipse cx="76" cy="66" rx="8" ry="6" fill="#fff" stroke="#101426" stroke-width="3"/>
+   <path d="M46 88q14 10 28 0" stroke="#101426" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <circle cx="32" cy="84" r="5" fill="#ff8a8f" opacity=".7"/><circle cx="88" cy="84" r="5" fill="#ff8a8f" opacity=".7"/>
   </symbol>
   <symbol id="mascot" viewBox="0 0 120 120">
    <ellipse cx="60" cy="112" rx="34" ry="6" fill="#000" opacity=".3"/>
@@ -310,7 +311,7 @@ const ODD=/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|orga
 const pickV=()=>{const v=speechSynthesis.getVoices().filter(x=>!ODD.test(x.name));voice=v.find(x=>/en-US/i.test(x.lang)&&/female|samantha|google us/i.test(x.name))||v.find(x=>/en-US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null};
 if('speechSynthesis' in window){pickV();speechSynthesis.onvoiceschanged=pickV}
 let sayT=0;
-const say=(t,rate=.8)=>{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();clearTimeout(sayT);
+const say=(t,rate=.8)=>{t=t.replace(/Nhật Minh/g,'Nyut Ming');if(!('speechSynthesis' in window))return;speechSynthesis.cancel();clearTimeout(sayT);
  sayT=setTimeout(()=>t.split('|').forEach(p=>{const u=new SpeechSynthesisUtterance(p);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;u.pitch=1.15;speechSynthesis.speak(u)}),120)};
 if('speechSynthesis' in window)document.addEventListener('pointerdown',()=>{try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}},{once:true});
 let ac=null;
@@ -579,14 +580,14 @@ function sayIt(){
 
 /* ---------- mission song and talk ---------- */
 let voice2=null;
-const KV=['Karen','Moira','Tessa','Martha','Catherine','Google UK English Female','Microsoft Jenny','Microsoft Aria','Microsoft Zira','Nicky','Samantha'];
+const KV=['Aaron','Daniel','Arthur','Gordon','Oliver','Rishi','Google UK English Male','Microsoft Guy','Microsoft Davis','Microsoft David','Microsoft Mark','Alex','Tom'];
 const pickV2=()=>{try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)&&!ODD.test(x.name)&&x!==voice);voice2=null;for(const n of KV){const f=v.find(x=>x.name.includes(n));if(f){voice2=f;break}}}catch(e){}};
 if('speechSynthesis' in window){pickV2();speechSynthesis.addEventListener?.('voiceschanged',pickV2)}
-const speak=(text,who,cb)=>{let done=false;const end=()=>{if(!done){done=true;clearTimeout(tm);cb&&cb()}};
+const speak=(text,who,cb)=>{text=text.replace(/Nhật Minh/g,'Nyut Ming');let done=false;const end=()=>{if(!done){done=true;clearTimeout(tm);cb&&cb()}};
  const tm=setTimeout(end,1600+text.split(' ').length*650);
  if(!('speechSynthesis' in window))return;
  const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.8;
- if(who=='K'){u.voice=voice2||voice;u.pitch=voice2?1.1:1.25}else{if(voice)u.voice=voice;u.pitch=1.05}
+ if(who=='K'){u.voice=voice2||voice;u.pitch=voice2?1.45:1.5;u.rate=.85}else{if(voice)u.voice=voice;u.pitch=1.05}
  u.onend=end;u.onerror=end;speechSynthesis.speak(u)};
 const an=w=>/^[aeio]/.test(w)||w=='umbrella'?'an':'a';
 const misWords=m=>{const [a,b]=MIS[m],out=[];for(let i=a;i<b;i++){const w=L[i][2].find(x=>!['up','under','quiet','question','ten','six','zero','ink','milk','juice'].includes(x[1]))||L[i][2][0];out.push([i,w])}return out};
@@ -629,10 +630,10 @@ function song(){
  ask('Tap Play and sing!','Tap play and sing with Webby!');draw();
 }
 function talkGame(){
- const ws=misWords(G.m),T=[['W',"Hello! I'm Webby."],['K',"Hi, Webby! I'm Kitty.",null,'hi']];
+ const ws=misWords(G.m),T=[['W',"Hello! I'm Webby."],['K',"Hi, Webby! I'm Nhật Minh.",null,'hi']];
  ws.forEach(([i,w])=>{T.push(['W','What is it?',w[0]],['K',`It's ${an(w[1])} ${w[1]}.`,w[0],w[1]])});
  if(ws.length>1){const a=ws[0][1][1],b=ws[1][1][1],bp=ws[1][1][0];T.push(['W',`Is it ${an(a)} ${a}?`,bp],['K',`No, it isn't. It's ${an(b)} ${b}.`,bp,b],['W',`Is it ${an(b)} ${b}?`,bp],['K','Yes, it is!',bp,'yes'])}
- T.push(['W','Goodbye, Kitty!'],['K','Bye-bye, Webby!',null,'bye']);
+ T.push(['W','Goodbye, Nhật Minh!'],['K','Bye-bye, Webby!',null,'bye']);
  Object.assign(ALT,{hi:['hey','hello','high','hai'],yes:['yeah','yep','yess','yea'],bye:['goodbye','by','buy','bye bye','bi']});
  let gen=0,mode='',tries=0,decided=true,timer=0;
  stage.innerHTML=`<div class="talk"><div class="ttop"><button class="btn red" id="tPlay">&#9654; Listen</button><button class="btn" id="tMe">&#127908; Your turn</button></div>
@@ -642,7 +643,7 @@ function talkGame(){
  const mark=j=>{rows.forEach((r,x)=>{r.classList.toggle('on',x==j);r.classList.toggle('done',x<j);r.classList.remove('ask')});if(rows[j])rows[j].scrollIntoView({block:'nearest',behavior:'smooth'})};
  const stop=()=>{gen++;mode='';fcCheck=null;decided=true;clearTimeout(timer);beat(false);speechSynthesis?.cancel?.();clearTimeout(sayT);if(D&&D.active())D.stop().catch(()=>{});$('tPlay').innerHTML='&#9654; Listen'};
  G.stop=stop;
- const run=(j,g)=>{if(g!=gen)return;if(j>=T.length){mark(T.length);if(mode=='me'){mode='';finishX()}else{mode='';$('tPlay').innerHTML='&#9654; Listen';ask('Now your turn! You are Kitty.','Now your turn! You are Kitty.')}return}
+ const run=(j,g)=>{if(g!=gen)return;if(j>=T.length){mark(T.length);if(mode=='me'){mode='';finishX()}else{mode='';$('tPlay').innerHTML='&#9654; Listen';ask('Now your turn! You are Nhật Minh.','Now your turn! You are Nhật Minh.')}return}
   mark(j);const [who,t,,key]=T[j];
   if(mode=='me'&&who=='K'&&D){rows[j].classList.add('ask');tries=0;$('heard').textContent='';
    ask('Your turn! Tap the mic and say it.','Your turn!');
