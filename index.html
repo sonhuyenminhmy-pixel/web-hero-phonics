@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <title>Web Hero Phonics</title>
-<meta name="claude:search" content="A colourful alphabet phonics app for toddlers with a red and blue spider-hero theme. Each letter has a learning card with its sound and three picture words, plus five listen-and-look games: find the picture, pop the letter bubbles, web the pictures that start with the sound, a fish tank game where the child drags pictures that start with the sound into an aquarium, a memory flip game, painting the letter with a finger, and talking flashcards where the child flips a card and says the word aloud to be checked. It looks like a comic book city at night with webs and a friendly masked spider mascot.">
+<meta name="claude:search" content="A colourful alphabet phonics app for toddlers with a red and blue spider-hero theme. Each letter has a learning card with its sound and three picture words, plus five listen-and-look games: find the picture, pop the letter bubbles, web the pictures that start with the sound, a fish tank game where the child drags pictures that start with the sound into an aquarium, a memory flip game, painting the letter with a finger, and a sing-along song and a short two-character dialogue for each mission, and talking flashcards where the child flips a card and says the word aloud to be checked. It looks like a comic book city at night with webs and a friendly masked spider mascot.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@600;700&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
 <style>
@@ -115,6 +115,36 @@ body{background:var(--blue2);color:var(--white);font:900 17px/1.3 Nunito,system-
 .mem.flip{animation:flip .3s}
 @keyframes flip{50%{transform:scaleX(0)}}
 .mem.done{background:#fff3b8}
+
+.extra{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.xbtn{position:relative;display:flex;align-items:center;gap:12px;border:4px solid var(--ink);border-radius:22px;box-shadow:0 7px 0 var(--ink);background:var(--white);color:var(--ink);padding:10px 14px;cursor:pointer;font:400 22px/1.05 Bangers,sans-serif;letter-spacing:.04em;text-align:left}
+.xbtn:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}
+.xbtn:focus-visible{outline:4px solid var(--white);outline-offset:3px}
+.xbtn .gi{font-size:clamp(34px,6vw,46px);line-height:1}
+.xbtn small{display:block;font:700 13px/1.2 Nunito,sans-serif;letter-spacing:0;color:#4a5170}
+.xbtn .gs{position:absolute;top:-12px;right:-8px;width:34px;height:34px;filter:drop-shadow(0 2px 0 var(--ink))}
+.song{display:grid;gap:14px;justify-items:center;width:100%}
+.sline{width:100%;background:var(--white);color:var(--ink);border:5px solid var(--ink);border-radius:28px;box-shadow:0 9px 0 var(--ink);padding:16px;text-align:center}
+.sline .pics{font:400 clamp(56px,12vw,104px)/1.1 system-ui,sans-serif;display:flex;justify-content:center;gap:12px;min-height:1.1em}
+.sline .pics span{display:inline-block}
+.sline.beat .pics span{animation:pop .5s}
+.sline .txt{font:900 clamp(24px,5vw,38px)/1.15 Nunito,sans-serif;margin-top:8px}
+.sline .txt b{color:var(--red)}
+.bar{width:100%;height:14px;border-radius:9px;background:var(--blue);border:3px solid var(--ink);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--yel);transition:width .4s}
+.ctl{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.talk{display:grid;gap:10px;width:100%;align-content:start}
+.tl{display:flex;align-items:flex-end;gap:10px;opacity:.55;transition:opacity .2s}
+.tl.k{flex-direction:row-reverse}
+.tl.on,.tl.done{opacity:1}
+.tl .av{width:clamp(48px,10vw,64px);flex:none}
+.tl .sb{background:var(--white);color:var(--ink);border:4px solid var(--ink);border-radius:20px;padding:8px 14px;font:900 clamp(17px,3.4vw,22px)/1.25 Nunito,sans-serif;cursor:pointer;display:flex;align-items:center;gap:10px;text-align:left}
+.tl.k .sb{background:#d9ecff}
+.tl.on .sb{border-color:var(--red);box-shadow:0 0 0 4px var(--yel)}
+.tl .sb .p{font:400 clamp(34px,7vw,48px)/1 system-ui,sans-serif}
+.tl.ask .sb{animation:pulse 1s infinite}
+.ttop{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:4px}
+#stage.scroll{align-items:start;overflow:auto}
 #paint{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
 #shot{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
 #shot line{stroke:#fff;stroke-width:5;stroke-linecap:round}
@@ -171,7 +201,7 @@ body{background:var(--blue2);color:var(--white);font:900 17px/1.3 Nunito,system-
  <div class="hello"><svg viewBox="0 0 120 120"><use href="#mascot"/></svg>
   <div class="bubble">Hi, hero! Pick a mission!<small>Chạm vào một nhiệm vụ để học chữ cái. Bật âm lượng nhé!</small></div></div>
  <div class="missions" id="mis"></div>
- <p class="tip">Gợi ý cho bố mẹ: mỗi chữ cái có thẻ học (chạm chữ to để nghe chữ và 3 từ, chạm tranh để nghe từ) và 6 trò chơi riêng: 👂 nghe và chọn tranh, 🫧 bóng bay chữ cái, 🕸️ bắt tranh có âm đầu, 🐠 kéo tranh có âm đầu thả vào bể cá, 🃏 lật thẻ tìm cặp, 🖌️ tô chữ bằng ngón tay, 🗣️ flashcard: lật thẻ, con nói từ, app nghe và chấm (app tự chấm). Trò nào cũng có giọng đọc hướng dẫn, con chỉ cần nghe và nhìn. Mỗi trò hoàn thành được 1 sao, lưu trên máy này.</p>
+ <p class="tip">Gợi ý cho bố mẹ: mỗi chữ cái có thẻ học (chạm chữ to để nghe chữ và 3 từ, chạm tranh để nghe từ) và 6 trò chơi riêng: 👂 nghe và chọn tranh, 🫧 bóng bay chữ cái, 🕸️ bắt tranh có âm đầu, 🐠 kéo tranh có âm đầu thả vào bể cá, 🃏 lật thẻ tìm cặp, 🖌️ tô chữ bằng ngón tay, 🗣️ flashcard: lật thẻ, con nói từ, app nghe và chấm (app tự chấm). Trò nào cũng có giọng đọc hướng dẫn, con chỉ cần nghe và nhìn. Mỗi bài còn có 🎵 bài hát và 💬 hội thoại (con đóng vai Kitty, nói vào micro). Mỗi trò hoàn thành được 1 sao, lưu trên máy này.</p>
 </div></section>
 
 <section class="view" id="vLetter"><div class="wrap">
@@ -180,6 +210,7 @@ body{background:var(--blue2);color:var(--white);font:900 17px/1.3 Nunito,system-
   <button class="big" id="big"></button>
   <div class="words" id="words"></div>
  </div>
+ <div class="extra" id="extra"></div>
  <div class="games" id="games"></div>
  <div class="acts">
   <button class="btn blue" id="prev">&#9664; Back</button>
@@ -201,6 +232,14 @@ body{background:var(--blue2);color:var(--white);font:900 17px/1.3 Nunito,system-
 <svg width="0" height="0" style="position:absolute">
  <defs>
   <symbol id="star" viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.5 7 .9-5.1 4.9 1.3 7L12 17.7 5.7 21l1.3-7L1.9 9.2l7-.9z" fill="#ffd23f" stroke="#101426" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="kitty" viewBox="0 0 120 120">
+   <ellipse cx="60" cy="112" rx="32" ry="6" fill="#000" opacity=".3"/>
+   <path d="M22 40L18 8l30 18M98 40l4-32-30 18" fill="#2c5fd8" stroke="#101426" stroke-width="5" stroke-linejoin="round"/>
+   <circle cx="60" cy="64" r="44" fill="#2c5fd8" stroke="#101426" stroke-width="5"/>
+   <path d="M28 52c8-10 20-10 26 0-6 10-20 10-26 0zM92 52c-8-10-20-10-26 0 6 10 20 10 26 0z" fill="#ffd23f" stroke="#101426" stroke-width="4"/>
+   <path d="M56 70h8l-4 5z" fill="#ff8a8f" stroke="#101426" stroke-width="2.5" stroke-linejoin="round"/>
+   <path d="M48 82q12 9 24 0M20 72l18 2M20 82l18-3M100 72l-18 2M100 82l-18-3" stroke="#101426" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  </symbol>
   <symbol id="mascot" viewBox="0 0 120 120">
    <ellipse cx="60" cy="112" rx="34" ry="6" fill="#000" opacity=".3"/>
    <path d="M60 8C30 8 14 32 14 60c0 30 20 50 46 50s46-20 46-50C106 32 90 8 60 8z" fill="#e3262e" stroke="#101426" stroke-width="5"/>
@@ -290,8 +329,8 @@ const show=v=>{cur=v;document.querySelectorAll('.view').forEach(x=>x.classList.t
 $('home').onclick=()=>{speechSynthesis?.cancel?.();stopGame();show(cur=='vGame'?'vLetter':'vHome')};
 
 function renderHome(){
- $('mis').innerHTML=MIS.map(([a,b],i)=>{const ls=L.slice(a,b);let n=0;for(let k=a;k<b;k++)n+=GAMES.filter(g=>got(k,g[0])).length;
-  return `<button class="mis" data-i="${i}"><div class="n">Mission ${i+1}</div><div class="l">${ls.map(x=>x[0].toUpperCase()+x[0]).join(' ')}</div><div class="e">${ls.map(x=>x[2][0][0]).join('')}</div><div class="ok">${starSvg} ${n} / ${ls.length*GAMES.length}</div></button>`}).join('');
+ $('mis').innerHTML=MIS.map(([a,b],i)=>{const ls=L.slice(a,b);let n=(S.g['m'+i]||[]).length;for(let k=a;k<b;k++)n+=GAMES.filter(g=>got(k,g[0])).length;
+  return `<button class="mis" data-i="${i}"><div class="n">Mission ${i+1}</div><div class="l">${ls.map(x=>x[0].toUpperCase()+x[0]).join(' ')}</div><div class="e">${ls.map(x=>x[2][0][0]).join('')}</div><div class="ok">${starSvg} ${n} / ${ls.length*GAMES.length+2}</div></button>`}).join('');
 }
 $('mis').onclick=e=>{const b=e.target.closest('.mis');if(!b)return;thwip();mi=+b.dataset.i;li=MIS[mi][0];show('vLetter');chant()};
 
@@ -302,6 +341,7 @@ function renderLetter(){
  $('big').setAttribute('aria-label','Letter '+U(li));
  $('words').innerHTML=x[2].map(([p,w])=>{const i=w.indexOf(x[0]);const hw=i<0?w:w.slice(0,i)+'<b>'+w[i]+'</b>'+w.slice(i+1);return `<button class="word" data-w="${w}"><span class="pic">${p}</span>${hw}</button>`}).join('');
  $('games').innerHTML=GAMES.map(([id,ic,nm])=>`<button class="gbtn" data-g="${id}" aria-label="${nm}"><span class="gi">${ic}</span>${nm}${got(li,id)?`<svg class="gs" viewBox="0 0 24 24"><use href="#star"/></svg>`:''}</button>`).join('');
+ renderExtra();
  $('prev').style.visibility=li>a?'visible':'hidden';
  $('next').style.visibility=li<b-1?'visible':'hidden';
 }
@@ -333,7 +373,7 @@ const webIt=el=>{shoot(el);setTimeout(()=>{el.classList.add('yes');el.insertAdja
 const shake=el=>{el.classList.remove('no');void el.offsetWidth;el.classList.add('no');oops()};
 const cols=(n,max)=>`grid-template-columns:repeat(${n},minmax(0,${max}px));justify-content:center`;
 
-function stopGame(){if(G&&G.stop)G.stop();G=null;$('win').classList.remove('on');$('shot').innerHTML=''}
+function stopGame(){if(G&&G.stop)G.stop();G=null;stage.classList.remove('scroll');$('win').classList.remove('on');$('shot').innerHTML=''}
 function startGame(id){
  stopGame();show('vGame');$('gl').textContent=U(li)+L[li][0];
  G={id,t:li,busy:false};
@@ -534,6 +574,95 @@ function sayIt(){
  };
  const next=ms=>{clearTimeout(timer);setTimeout(()=>{if(!G||G.id!='say')return;r>=3?(fcCheck=null,finish()):round()},ms)};
  round();
+}
+
+/* ---------- mission song and talk ---------- */
+let voice2=null;
+const pickV2=()=>{try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));voice2=v.find(x=>x!==voice&&/en-US/i.test(x.lang))||v.find(x=>x!==voice)||null}catch(e){}};
+if('speechSynthesis' in window){pickV2();speechSynthesis.addEventListener?.('voiceschanged',pickV2)}
+const speak=(text,who,cb)=>{let done=false;const end=()=>{if(!done){done=true;clearTimeout(tm);cb&&cb()}};
+ const tm=setTimeout(end,1600+text.split(' ').length*650);
+ if(!('speechSynthesis' in window))return;
+ const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.8;
+ if(who=='K'){u.voice=voice2||voice;u.pitch=voice2?1.3:1.6}else{if(voice)u.voice=voice;u.pitch=1.05}
+ u.onend=end;u.onerror=end;speechSynthesis.speak(u)};
+const an=w=>/^[aeio]/.test(w)||w=='umbrella'?'an':'a';
+const misWords=m=>{const [a,b]=MIS[m],out=[];for(let i=a;i<b;i++){const w=L[i][2].find(x=>!['up','under','quiet','question','ten','six','zero','ink','milk','juice'].includes(x[1]))||L[i][2][0];out.push([i,w])}return out};
+const hiL=(t,ch)=>t.replace(new RegExp(`\\b${ch}`,'gi'),m=>`<b>${m}</b>`);
+const gotX=(m,k)=>(S.g['m'+m]||[]).includes(k);
+function renderExtra(){
+ $('extra').innerHTML=[['song','🎵','Mission song','Hát theo bài'],['talk','💬','Mission talk','Hội thoại']].map(([k,ic,nm,vi])=>`<button class="xbtn" data-x="${k}"><span class="gi">${ic}</span><span>${nm}<small>${vi}: ${L.slice(...MIS[mi]).map(x=>x[0].toUpperCase()).join(' ')}</small></span>${gotX(mi,k)?'<svg class="gs" viewBox="0 0 24 24"><use href="#star"/></svg>':''}</button>`).join('');
+}
+$('extra').onclick=e=>{const b=e.target.closest('.xbtn');if(!b)return;thwip();startX(b.dataset.x)};
+function startX(k){
+ stopGame();show('vGame');$('gl').textContent='M'+(mi+1);$('prog').innerHTML='';
+ G={id:k,t:MIS[mi][0],m:mi};stage.classList.add('scroll');
+ (k=='song'?song:talkGame)();
+}
+function finishX(){
+ const key='m'+G.m;S.g[key]=S.g[key]||[];
+ if(!S.g[key].includes(G.id)){S.g[key].push(G.id);S.stars++;upStars();save()}
+ $('ngame').style.display='none';$('win').classList.add('on');yay();setTimeout(yay,500);say('Super hero!');
+}
+/* beat */
+let beatT=0;
+const beat=on=>{clearInterval(beatT);if(!on)return;let n=0;const mel=[392,440,523,440,392,330,392,294];
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume?.()}catch(e){}
+ beatT=setInterval(()=>{if(n%2==0)tone(90,.18,'sine',.22,45);else tone(1800,.05,'square',.025);if(n%2==0)tone(mel[(n/2)%mel.length],.25,'triangle',.035);n++},330)};
+function song(){
+ const lines=[{t:'Sing with Webby!',p:['🕷️','🎵']}];
+ misWords(G.m).forEach(([i])=>{const ws=L[i][2],u=U(i);
+  lines.push({t:`${u}, ${u}, ${ws[0][1]}!`,p:[ws[0][0]],c:L[i][0]},{t:`${u}, ${u}, ${ws[1][1]}!`,p:[ws[1][0]],c:L[i][0]},{t:`${ws[0][1]}, ${ws[1][1]}, ${ws[2][1]}!`,p:ws.map(w=>w[0]),c:L[i][0]})});
+ const lets=L.slice(...MIS[G.m]).map(x=>x[0].toUpperCase());
+ lines.push({t:`${lets.join(', ')}!`,p:lets.map(x=>x+x.toLowerCase())},{t:'Hooray, Web Hero!',p:['🕸️','⭐','🕷️']});
+ let k=0,on=false,gen=0;
+ stage.innerHTML=`<div class="song"><div class="sline" id="sl"><div class="pics" id="sp"></div><div class="txt" id="st"></div></div><div class="bar"><i id="sb"></i></div>
+  <div class="ctl"><button class="btn red" id="sPlay">&#9654; Play</button><button class="btn blue" id="sRe">&#8634; Again</button></div></div>`;
+ const draw=()=>{const l=lines[k];$('sp').innerHTML=l.p.map(x=>`<span style="${/^[A-Z][a-z]$/.test(x)?'font-family:Fredoka,sans-serif;font-weight:700;color:#13328a':''}">${x}</span>`).join('');$('st').innerHTML=l.c?hiL(l.t,l.c):l.t;$('sb').style.width=(k/(lines.length-1)*100)+'%';const s=$('sl');s.classList.remove('beat');void s.offsetWidth;s.classList.add('beat')};
+ const stop=()=>{on=false;gen++;beat(false);speechSynthesis?.cancel?.();clearTimeout(sayT);$('sPlay').innerHTML='&#9654; Play'};
+ G.stop=stop;
+ const step=g=>{if(g!=gen||!on)return;draw();speak(lines[k].t,'W',()=>setTimeout(()=>{if(g!=gen||!on)return;k++;if(k>=lines.length){stop();k=lines.length-1;draw();finishX()}else step(g)},350))};
+ $('sPlay').onclick=()=>{if(on){stop();return}speechSynthesis?.cancel?.();clearTimeout(sayT);on=true;beat(true);$('sPlay').innerHTML='&#10074;&#10074; Pause';if(k>=lines.length-1)k=0;const g=++gen;setTimeout(()=>step(g),700)};
+ $('sRe').onclick=()=>{stop();k=0;draw()};
+ ask('Tap Play and sing!','Tap play and sing with Webby!');draw();
+}
+function talkGame(){
+ const ws=misWords(G.m),T=[['W',"Hello! I'm Webby."],['K',"Hi, Webby! I'm Kitty.",null,'hi']];
+ ws.forEach(([i,w])=>{T.push(['W','What is it?',w[0]],['K',`It's ${an(w[1])} ${w[1]}.`,w[0],w[1]])});
+ if(ws.length>1){const a=ws[0][1][1],b=ws[1][1][1],bp=ws[1][1][0];T.push(['W',`Is it ${an(a)} ${a}?`,bp],['K',`No, it isn't. It's ${an(b)} ${b}.`,bp,b],['W',`Is it ${an(b)} ${b}?`,bp],['K','Yes, it is!',bp,'yes'])}
+ T.push(['W','Goodbye, Kitty!'],['K','Bye-bye, Webby!',null,'bye']);
+ Object.assign(ALT,{hi:['hey','hello','high','hai'],yes:['yeah','yep','yess','yea'],bye:['goodbye','by','buy','bye bye','bi']});
+ let gen=0,mode='',tries=0,decided=true,timer=0;
+ stage.innerHTML=`<div class="talk"><div class="ttop"><button class="btn red" id="tPlay">&#9654; Listen</button><button class="btn" id="tMe">&#127908; Your turn</button></div>
+  ${T.map(([who,t,p],j)=>`<div class="tl ${who=='K'?'k':''}" data-j="${j}"><svg class="av" viewBox="0 0 120 120"><use href="#${who=='K'?'kitty':'mascot'}"/></svg><button class="sb">${p?`<span class="p">${p}</span>`:''}<span>${t}</span></button></div>`).join('')}
+  <div class="heard" id="heard"></div></div>`;
+ const rows=[...stage.querySelectorAll('.tl')];
+ const mark=j=>{rows.forEach((r,x)=>{r.classList.toggle('on',x==j);r.classList.toggle('done',x<j);r.classList.remove('ask')});if(rows[j])rows[j].scrollIntoView({block:'nearest',behavior:'smooth'})};
+ const stop=()=>{gen++;mode='';fcCheck=null;decided=true;clearTimeout(timer);beat(false);speechSynthesis?.cancel?.();clearTimeout(sayT);if(D&&D.active())D.stop().catch(()=>{});$('tPlay').innerHTML='&#9654; Listen'};
+ G.stop=stop;
+ const run=(j,g)=>{if(g!=gen)return;if(j>=T.length){mark(T.length);if(mode=='me'){mode='';finishX()}else{mode='';$('tPlay').innerHTML='&#9654; Listen';ask('Now your turn! You are Kitty.','Now your turn! You are Kitty.')}return}
+  mark(j);const [who,t,,key]=T[j];
+  if(mode=='me'&&who=='K'&&D){rows[j].classList.add('ask');tries=0;$('heard').textContent='';
+   ask('Your turn! Tap the mic and say it.','Your turn!');
+   fcCheck=(text,fin,reason)=>{if(decided)return;
+    if(text!=null){if(fin){heard+=' '+text;$('heard').textContent='“'+heard.trim()+'”';if(said(heard,key)){ok()}}return}
+    clearTimeout(timer);if(reason&&reason!='stopped'&&reason!='viewer_stopped')return;
+    if(said(heard,key))return ok();tries++;decided=true;
+    if(tries>=2){speak(t,'K',()=>setTimeout(()=>run(j+1,g),400))}else{oops();speak('Listen. '+t,'K',()=>{if(g==gen)decided=false})}};
+   const ok=()=>{if(decided)return;decided=true;if(D.active())D.stop().catch(()=>{});ding();rows[j].classList.remove('ask');speak(cheer(),'W',()=>setTimeout(()=>run(j+1,g),300))};
+   decided=false;heard='';return}
+  speak(t,who,()=>setTimeout(()=>run(j+1,g),450))};
+ let heard='';
+ const micBtn=document.createElement('button');micBtn.className='btn red mic';micBtn.id='mic';micBtn.innerHTML=micSvg;micBtn.style.margin='6px auto 0';micBtn.style.position='sticky';micBtn.style.bottom='6px';micBtn.style.zIndex='5';micBtn.style.display='none';
+ stage.querySelector('.talk').appendChild(micBtn);
+ micBtn.onclick=()=>{if(decided||!D)return;if(D.active()){D.stop().catch(()=>{});return}
+  speechSynthesis?.cancel?.();clearTimeout(sayT);heard='';$('heard').textContent='...';
+  D.start(dLang?{language:dLang}:undefined).then(()=>{clearTimeout(timer);timer=setTimeout(()=>D.active()&&D.stop().catch(()=>{}),5000)}).catch(e=>{const c=e&&e.code;if(c=='unavailable'&&dLang){dLang=null;$('heard').textContent='Bấm mic lần nữa nhé'}else if(c!='stopped')$('heard').textContent='Bấm mic thử lại nhé'})};
+ const go=m=>{stop();mode=m;micBtn.style.display=m=='me'&&D?'':'none';if(m=='play')$('tPlay').innerHTML='&#10074;&#10074; Stop';const g=++gen;setTimeout(()=>run(0,g),300)};
+ $('tPlay').onclick=()=>{if(mode=='play'){stop();return}go('play')};
+ $('tMe').onclick=()=>{if(!D){$('heard').textContent='Phần nói cần micro (Safari trên iPhone hoặc Chrome). Bấm Listen để nghe nhé';return}go('me')};
+ stage.querySelector('.talk').addEventListener('click',e=>{const b=e.target.closest('.sb');if(!b||mode)return;const j=+b.parentNode.dataset.j;mark(j);speak(T[j][1],T[j][0])});
+ ask('Tap Listen!','Tap listen!');
 }
 
 upStars();renderHome();
