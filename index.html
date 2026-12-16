@@ -278,7 +278,7 @@ window.addEventListener('unhandledrejection',function(e){box('Promise: '+(e.reas
 </svg>
 
 <script>
-{
+(function(){
 const L=[
  ['a','aah',[['🐜','ant'],['🐊','alligator'],['🍎','apple']]],
  ['b','buh',[['🐻','bear'],['🐦','bird'],['👜','bag']]],
@@ -709,7 +709,7 @@ function playVid(id,title){hush();clearTimeout(sayT);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vid]');if(b){e.preventDefault();thwip();playVid(b.dataset.vid,b.dataset.vt)}});
 
 upStars();renderHome();
-}
+})();
 </script>
 </body>
 </html>
