@@ -203,6 +203,12 @@ body{background:var(--blue2);color:var(--white);font:900 17px/1.3 Nunito,system-
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script>
+/* hiện lỗi lên màn hình để chụp lại khi app không chạy trên máy cũ */
+(function(){var n=0;function box(t){if(n++>3)return;var d=document.getElementById('errbox');if(!d){d=document.createElement('div');d.id='errbox';d.setAttribute('style','position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fff;color:#c00;border:3px solid #c00;border-radius:12px;padding:8px 12px;font:700 14px/1.4 system-ui,sans-serif;white-space:pre-wrap');(document.body||document.documentElement).appendChild(d)}d.textContent+=(d.textContent?'\n':'Lỗi trên máy này (chụp màn hình gửi lại nhé):\n')+t}
+window.addEventListener('error',function(e){box((e.message||'error')+' (dòng '+(e.lineno||'?')+')')});
+window.addEventListener('unhandledrejection',function(e){box('Promise: '+(e.reason&&e.reason.message||e.reason))})})();
+</script>
 </head>
 <body>
 <div id="app">
@@ -333,6 +339,7 @@ const ODD=/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|orga
 const pickV=()=>{const v=speechSynthesis.getVoices().filter(x=>!ODD.test(x.name));voice=v.find(x=>/en-US/i.test(x.lang)&&/female|samantha|google us/i.test(x.name))||v.find(x=>/en-US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null};
 if('speechSynthesis' in window){pickV();speechSynthesis.onvoiceschanged=pickV}
 let sayT=0;
+const hush=()=>{try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}};
 const say=(t,rate=.8)=>{t=t.replace(/\bMinh\b/g,'Ming');if(!('speechSynthesis' in window))return;speechSynthesis.cancel();clearTimeout(sayT);
  sayT=setTimeout(()=>t.split('|').forEach(p=>{const u=new SpeechSynthesisUtterance(p);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate;u.pitch=1.15;speechSynthesis.speak(u)}),120)};
 if('speechSynthesis' in window)document.addEventListener('pointerdown',()=>{try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}},{once:true});
@@ -350,13 +357,14 @@ const upStars=()=>$('sc').textContent=S.stars;
 const got=(i,g)=>(S.g[L[i][0]]||[]).includes(g);
 let cur='vHome';
 const show=v=>{cur=v;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==v));$('home').style.display=v=='vHome'?'none':'grid';if(v=='vHome')renderHome();if(v=='vLetter')renderLetter()};
-$('home').onclick=()=>{speechSynthesis?.cancel?.();stopGame();show(cur=='vGame'?'vLetter':'vHome')};
+$('home').onclick=()=>{hush();stopGame();show(cur=='vGame'?'vLetter':'vHome')};
 
 function renderHome(){
  $('mis').innerHTML=MIS.map(([a,b],i)=>{const ls=L.slice(a,b);let n=(S.g['m'+i]||[]).length;for(let k=a;k<b;k++)n+=GAMES.filter(g=>got(k,g[0])).length;
   return `<button class="mis" data-i="${i}"><div class="n">Unit ${i+1}</div><div class="l">${ls.map(x=>x[0].toUpperCase()+x[0]).join(' ')}</div><div class="e">${ls.map(x=>x[2][0][0]).join('')}</div><div class="ok">${starSvg} ${n} / ${ls.length*GAMES.length+2}</div></button>`}).join('');
 }
 $('mis').onclick=e=>{const b=e.target.closest('.mis');if(!b)return;thwip();mi=+b.dataset.i;li=MIS[mi][0];show('vLetter');chant()};
+try{upStars();renderHome()}catch(e){}
 
 function renderLetter(){
  const [a,b]=MIS[mi],x=L[li];
@@ -580,7 +588,7 @@ function sayIt(){
   $('hear').onclick=()=>{if(!fc().classList.contains('open'))fc().click();say(`${w[1]}.|${w[1]}.`,.7)};
   $('mic').onclick=()=>{if(!fc().classList.contains('open')){fc().click();return}
    if(D.active()){D.stop().catch(()=>{});return}
-   speechSynthesis?.cancel?.();heard='';decided=false;$('heard').textContent='...';
+   hush();heard='';decided=false;$('heard').textContent='...';
    D.start(dLang?{language:dLang}:undefined).then(()=>{clearTimeout(timer);timer=setTimeout(()=>D.active()&&D.stop().catch(()=>{}),5000)}).catch(e=>{
     const c=e&&e.code;if(c=='unavailable'&&dLang){dLang=null;$('heard').textContent='Bấm mic lần nữa nhé'}
     else if(c=='not_granted'||c=='unavailable'){$('heard').textContent='Chưa có quyền micro. Vào Cài đặt > Safari > Micro, chọn Cho phép, rồi bấm lại'}
@@ -606,7 +614,7 @@ const KV=['Samantha','Nicky','Karen','Moira','Tessa','Google US English','Micros
 const MV=['Aaron','Daniel','Arthur','Gordon','Oliver','Google UK English Male','Microsoft Guy','Microsoft David','Microsoft Mark'];
 let voice3=null;
 const pickV2=()=>{try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)&&!ODD.test(x.name));const by=l=>{for(const n of l){const f=v.find(x=>x.name.includes(n));if(f)return f}return null};voice2=by(KV);voice3=by(MV)}catch(e){}};
-if('speechSynthesis' in window){pickV2();speechSynthesis.addEventListener?.('voiceschanged',pickV2)}
+if('speechSynthesis' in window){pickV2();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',pickV2)}
 const speak=(text,who,cb)=>{text=text.replace(/\bMinh\b/g,'Ming');let done=false;const end=()=>{if(!done){done=true;clearTimeout(tm);cb&&cb()}};
  const tm=setTimeout(end,1600+text.split(' ').length*650);
  if(!('speechSynthesis' in window))return;
@@ -634,7 +642,7 @@ function finishX(){
 /* beat */
 let beatT=0;
 const beat=on=>{clearInterval(beatT);if(!on)return;let n=0;const mel=[392,440,523,440,392,330,392,294];
- try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume?.()}catch(e){}
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){}
  beatT=setInterval(()=>{if(n%2==0)tone(90,.18,'sine',.22,45);else tone(1800,.05,'square',.025);if(n%2==0)tone(mel[(n/2)%mel.length],.25,'triangle',.035);n++},330)};
 function song(){
  const lines=[{t:'Sing with Webby!',p:['🕷️','🎵']}];
@@ -646,10 +654,10 @@ function song(){
  stage.innerHTML=`<div class="song"><div class="sline" id="sl"><div class="pics" id="sp"></div><div class="txt" id="st"></div></div><div class="bar"><i id="sb"></i></div>
   <div class="ctl"><button class="btn red" id="sPlay">&#9654; Play</button><button class="btn blue" id="sRe">&#8634; Again</button></div></div>`;
  const draw=()=>{const l=lines[k];$('sp').innerHTML=l.p.map(x=>`<span style="${/^[A-Z][a-z]$/.test(x)?'font-family:Fredoka,sans-serif;font-weight:700;color:#13328a':''}">${x}</span>`).join('');$('st').innerHTML=l.c?hiL(l.t,l.c):l.t;$('sb').style.width=(k/(lines.length-1)*100)+'%';const s=$('sl');s.classList.remove('beat');void s.offsetWidth;s.classList.add('beat')};
- const stop=()=>{on=false;gen++;beat(false);speechSynthesis?.cancel?.();clearTimeout(sayT);$('sPlay').innerHTML='&#9654; Play'};
+ const stop=()=>{on=false;gen++;beat(false);hush();clearTimeout(sayT);$('sPlay').innerHTML='&#9654; Play'};
  G.stop=stop;
  const step=g=>{if(g!=gen||!on)return;draw();speak(lines[k].t,'S',()=>setTimeout(()=>{if(g!=gen||!on)return;k++;if(k>=lines.length){stop();k=lines.length-1;draw();finishX()}else step(g)},350))};
- $('sPlay').onclick=()=>{if(on){stop();return}speechSynthesis?.cancel?.();clearTimeout(sayT);on=true;beat(true);$('sPlay').innerHTML='&#10074;&#10074; Pause';if(k>=lines.length-1)k=0;const g=++gen;setTimeout(()=>step(g),700)};
+ $('sPlay').onclick=()=>{if(on){stop();return}hush();clearTimeout(sayT);on=true;beat(true);$('sPlay').innerHTML='&#10074;&#10074; Pause';if(k>=lines.length-1)k=0;const g=++gen;setTimeout(()=>step(g),700)};
  $('sRe').onclick=()=>{stop();k=0;draw()};
  ask('Tap Play and sing!','Tap play and sing with Webby!');draw();
 }
@@ -665,7 +673,7 @@ function talkGame(){
   <div class="heard" id="heard"></div></div>`;
  const rows=[...stage.querySelectorAll('.tl')];
  const mark=j=>{rows.forEach((r,x)=>{r.classList.toggle('on',x==j);r.classList.toggle('done',x<j);r.classList.remove('ask')});if(rows[j])rows[j].scrollIntoView({block:'nearest',behavior:'smooth'})};
- const stop=()=>{gen++;mode='';fcCheck=null;decided=true;clearTimeout(timer);beat(false);speechSynthesis?.cancel?.();clearTimeout(sayT);if(D&&D.active())D.stop().catch(()=>{});$('tPlay').innerHTML='&#9654; Listen'};
+ const stop=()=>{gen++;mode='';fcCheck=null;decided=true;clearTimeout(timer);beat(false);hush();clearTimeout(sayT);if(D&&D.active())D.stop().catch(()=>{});$('tPlay').innerHTML='&#9654; Listen'};
  G.stop=stop;
  const run=(j,g)=>{if(g!=gen)return;if(j>=T.length){mark(T.length);if(mode=='me'){mode='';finishX()}else{mode='';$('tPlay').innerHTML='&#9654; Listen';ask('Now your turn! You are Minh.','Now your turn! You are Minh.')}return}
   mark(j);const [who,t,,key]=T[j];
@@ -683,7 +691,7 @@ function talkGame(){
  const micBtn=document.createElement('button');micBtn.className='btn red mic';micBtn.id='mic';micBtn.innerHTML=micSvg;micBtn.style.margin='6px auto 0';micBtn.style.position='sticky';micBtn.style.bottom='6px';micBtn.style.zIndex='5';micBtn.style.display='none';
  stage.querySelector('.talk').appendChild(micBtn);
  micBtn.onclick=()=>{if(decided||!D)return;if(D.active()){D.stop().catch(()=>{});return}
-  speechSynthesis?.cancel?.();clearTimeout(sayT);heard='';$('heard').textContent='...';
+  hush();clearTimeout(sayT);heard='';$('heard').textContent='...';
   D.start(dLang?{language:dLang}:undefined).then(()=>{clearTimeout(timer);timer=setTimeout(()=>D.active()&&D.stop().catch(()=>{}),5000)}).catch(e=>{const c=e&&e.code;if(c=='unavailable'&&dLang){dLang=null;$('heard').textContent='Bấm mic lần nữa nhé'}else if(c!='stopped')$('heard').textContent='Bấm mic thử lại nhé'})};
  const go=m=>{stop();mode=m;micBtn.style.display=m=='me'&&D?'':'none';if(m=='play')$('tPlay').innerHTML='&#10074;&#10074; Stop';const g=++gen;setTimeout(()=>run(0,g),300)};
  $('tPlay').onclick=()=>{if(mode=='play'){stop();return}go('play')};
@@ -694,7 +702,7 @@ function talkGame(){
 
 /* ---------- lesson videos (YouTube) ---------- */
 const vm=document.createElement('div');vm.id='vmod';document.body.appendChild(vm);
-function playVid(id,title){speechSynthesis?.cancel?.();clearTimeout(sayT);
+function playVid(id,title){hush();clearTimeout(sayT);
  const url='https://www.youtube.com/watch?v='+id;
  vm.innerHTML=`<div class="box"><div class="hd"><span></span><button class="btn red round" id="vClose" aria-label="Close">&#10005;</button></div>${EMBED?`<div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="video"></iframe></div>`:`<div class="ext"><div style="font-size:64px">📺</div><a class="btn red" href="${url}" target="_blank" rel="noopener">&#9654; Xem trên YouTube</a><div>Bản trong Claude không phát video trực tiếp được. Bản trên iPhone (GitHub) phát ngay trong app.</div></div>`}</div>`;
  vm.querySelector('.hd span').textContent=title;vm.classList.add('on');$('vClose').onclick=()=>{vm.classList.remove('on');vm.innerHTML=''}}
